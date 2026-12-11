@@ -129,3 +129,47 @@ else:
     else:
         for _, f in person_flags.iterrows():
             st.write(f"**{int(f['year'])} — score {int(f['score'])} ({f['rules']}):** {f['reason']}")
+st.divider()
+st.header("Methodology")
+st.write(
+    "How this tool works, what it can say, and what it cannot. "
+    "Everything here is synthetic — no real patients, no real claims."
+)
+
+st.subheader("Data")
+st.write(
+    "CMS DE-SynPUF Sample 1 — synthetic Medicare claims, 2008–2010. "
+    "343,644 person-years (116,352 in 2008, 114,538 in 2009, 112,754 in 2010) "
+    "and 4,741,335 carrier claims. Each person-year is compared with the same "
+    "person's previous year, giving 227,292 compared person-years."
+)
+
+st.subheader("The rules")
+for rule in ["R1", "R2", "R3", "R4"]:
+    st.write(f"**{rule}:** {RULE_TEXT[rule]}")
+
+st.subheader("The score")
+st.write(
+    "The score is the sum of the points for every rule that fired, from 0 to 100. "
+    "In this run the highest score is 80 — no person-year triggered all four rules. "
+    "About 30% of compared person-years (67,909) scored above zero."
+)
+
+st.subheader("What a flag is — and isn't")
+st.write(
+    "**A flag is a pattern worth a second look, not a finding that coding was wrong.** "
+    "A reviewer still has to look at the person's timeline and decide. "
+    "Thresholds were set from the data itself: the first pass flagged 64% of "
+    "person-years, mostly because the synthetic chronic-condition flags flicker "
+    "year to year, so the R2 and R3 thresholds were raised to 3 conditions."
+)
+
+st.subheader("Limitations")
+st.write(
+    "- Synthetic data only — patterns here may not match real claims.\n"
+    "- 'No hospital payment' means the inpatient payment indicator is zero, "
+    "not a count of hospital stays.\n"
+    "- The provider count uses the first diagnosis code and the first "
+    "physician on each claim.\n"
+    "- Nothing here is clinical judgement — it is a triage aid for a human reviewer."
+)
